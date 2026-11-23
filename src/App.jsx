@@ -1,10 +1,10 @@
 import "./index.css";
-import HeroSection from "./components/HeroSection";
+import Header from "@/components/header/Header";
 
 function App() {
   return (
     <>
-      <HeroSection />
+      <Header />
     </>
   );
 }
