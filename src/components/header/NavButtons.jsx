@@ -1,8 +1,5 @@
 import { Button } from "@/components/ui/button";
-
-function openGitHub() {
-  window.location.assign("https://github.com/maki-sushi-distro");
-}
+import { openGitHub } from "@/lib/openGitHub";
 
 function downloadResume() {
   const link = document.createElement("a");
@@ -13,12 +10,21 @@ function downloadResume() {
 
 export default function NavButtons() {
   return (
-    <div className="flex items-center gap-2">
-      <Button type="button" variant="outline" onClick={openGitHub}>
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <Button
+        type="button"
+        variant="outline"
+        className="h-11 px-3 text-base lg:px-5"
+        onClick={openGitHub}
+      >
         GitHub
       </Button>
-      <Button type="button" onClick={downloadResume}>
-        Download Résumé
+      <Button
+        type="button"
+        className="h-11 px-3 text-base lg:px-5"
+        onClick={downloadResume}
+      >
+        Download CV
       </Button>
     </div>
   );

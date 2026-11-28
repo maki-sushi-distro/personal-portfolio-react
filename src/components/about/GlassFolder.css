@@ -1,0 +1,415 @@
+.glass-folder-stage {
+  --folder-width: 19.5rem;
+  --folder-height: 12.25rem;
+  --folder-bottom: 2rem;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 32rem;
+  height: 25.5rem;
+  perspective: 1500px;
+}
+
+.glass-folder-depth,
+.glass-folder-trigger {
+  position: absolute;
+  left: 50%;
+  bottom: var(--folder-bottom);
+  width: var(--folder-width);
+  height: var(--folder-height);
+  transform: translateX(-50%);
+}
+
+.glass-folder-depth {
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+.glass-folder-layer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-radius: 17px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 30%, var(--card)) 0 16%,
+    color-mix(in srgb, var(--primary) 47%, var(--card)) 16% 100%
+  );
+  box-shadow:
+    0 12px 24px color-mix(in srgb, var(--foreground) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 16%, transparent);
+  transform-origin: 50% 100%;
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+  backdrop-filter: blur(12px) saturate(1.25);
+}
+
+.glass-folder-layer--four::before,
+.glass-folder-face::before {
+  position: absolute;
+  top: -1.25rem;
+  left: 0.55rem;
+  width: 40%;
+  height: 1.45rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  background: color-mix(in srgb, var(--primary) 31%, var(--card));
+  content: "";
+}
+
+.glass-folder-layer--four::before {
+  left: 0.55rem;
+  width: 40%;
+}
+
+.glass-folder-face::before {
+  right: 0.55rem;
+  left: auto;
+  width: 45%;
+}
+
+.glass-folder-layer--four::after,
+.glass-folder-face::after {
+  position: absolute;
+  top: 16%;
+  right: 0;
+  left: 0;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.glass-folder-layer--one {
+  opacity: 0.36;
+  transform: translateY(-12px);
+}
+
+.glass-folder-layer--two {
+  opacity: 0.5;
+  transform: translateY(-8px);
+}
+
+.glass-folder-layer--three {
+  opacity: 0.68;
+  transform: translateY(-4px);
+}
+
+.glass-folder-layer--four {
+  opacity: 0.82;
+  border-top-left-radius: 0;
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-layer--one {
+  transform: rotateX(-20deg);
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-layer--two {
+  transform: rotateX(-30deg);
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-layer--three {
+  transform: rotateX(-38deg);
+}
+
+.glass-folder-stage[data-open="false"]:hover .glass-folder-layer--one,
+.glass-folder-stage[data-open="false"]:hover .glass-folder-layer--two,
+.glass-folder-stage[data-open="false"]:hover .glass-folder-layer--three {
+  transform: translateY(-3px) rotateX(-4deg);
+}
+
+.glass-folder-files {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glass-folder-file {
+  position: absolute;
+  top: 2.5rem;
+  left: var(--fan-left);
+  display: flex;
+  width: min(9.75rem, 34%);
+  min-height: 7.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 0.45rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--card-foreground);
+  text-align: left;
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--foreground) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(1.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6rem) scale(0.86);
+  transform-origin: 50% 100%;
+  transition:
+    transform 560ms cubic-bezier(0.2, 1.25, 0.35, 1),
+    opacity 280ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  transition-delay: var(--close-delay);
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-file {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, var(--fan-y)) rotate(var(--fan-rotation));
+  transition-delay: var(--open-delay);
+}
+
+.glass-folder-file:hover:not([data-expanded="true"]) {
+  z-index: 6;
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--border));
+  box-shadow:
+    0 17px 34px color-mix(in srgb, var(--foreground) 15%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 15%, transparent);
+  transform: translate(-50%, calc(var(--fan-y) - 5px)) rotate(var(--fan-rotation))
+    scale(1.025);
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-file[data-expanded="true"] {
+  z-index: 10;
+  top: calc(100% - var(--folder-bottom) - var(--folder-height) - 17rem);
+  left: 50%;
+  width: min(28rem, calc(100vw - 2rem));
+  height: 17rem;
+  min-height: 0;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 1rem;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, 0) rotate(0deg);
+  transition-delay: 0ms;
+}
+
+.glass-folder-file[data-expanded="true"] .glass-folder-file-image {
+  height: calc(100% - 4rem);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.glass-folder-file[data-expanded="true"] .glass-folder-file-title {
+  font-size: 0.95rem;
+}
+
+.glass-folder-file[data-expanded="true"] .glass-folder-file-label {
+  font-size: 0.78rem;
+}
+
+.glass-folder-trigger:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.glass-folder-file-image {
+  display: block;
+  width: 100%;
+  height: 4.7rem;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+  border-radius: 0.55rem;
+  background: #fff;
+  object-fit: contain;
+}
+
+.glass-folder-file-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.glass-folder-file-title {
+  overflow: hidden;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-folder-file-label {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-folder-trigger {
+  z-index: 8;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.glass-folder-face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  border-radius: 17px;
+  border-top-right-radius: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 30%, var(--card)) 0 16%,
+    color-mix(in srgb, var(--primary) 49%, var(--card)) 16% 100%
+  );
+  box-shadow:
+    0 20px 38px color-mix(in srgb, var(--foreground) 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 20%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--primary) 25%, transparent);
+  backdrop-filter: blur(18px) saturate(1.45);
+  transform-origin: 50% 100%;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.glass-folder-stage[data-open="false"] .glass-folder-trigger:hover .glass-folder-face {
+  transform: translateY(-2px) rotateX(-4deg);
+}
+
+.glass-folder-stage[data-open="true"] .glass-folder-face {
+  transform: rotateX(-46deg) translateY(1px);
+  box-shadow:
+    0 20px 38px color-mix(in srgb, var(--foreground) 20%, transparent),
+    inset 0 20px 40px color-mix(in srgb, var(--primary) 18%, transparent),
+    inset 0 -20px 40px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.glass-folder-shine {
+  position: absolute;
+  inset: 1.2rem 0.5rem 0.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--foreground) 8%, transparent),
+    transparent 54%
+  );
+  pointer-events: none;
+}
+
+.glass-folder-children {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  max-width: 9rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.glass-folder-hint {
+  position: absolute;
+  bottom: 0.05rem;
+  left: 50%;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .glass-folder-stage {
+    --folder-width: min(15rem, 82vw);
+    --folder-height: auto;
+    --folder-bottom: 2.1rem;
+
+    height: 28rem;
+  }
+
+  .glass-folder-depth,
+  .glass-folder-trigger {
+    bottom: var(--folder-bottom);
+    width: var(--folder-width);
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .glass-folder-file {
+    top: var(--stack-top);
+    left: 50%;
+    width: min(16rem, calc(100% - 2rem));
+    min-height: 3.2rem;
+    height: 3.2rem;
+    padding: 0.35rem 0.65rem;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 0.8rem;
+    transform: translate(-50%, 2.5rem) scale(0.94);
+    transition-delay: var(--mobile-close-delay);
+  }
+
+  .glass-folder-stage[data-open="true"] .glass-folder-file {
+    transform: translate(-50%, 0);
+    transition-delay: var(--mobile-open-delay);
+  }
+
+  .glass-folder-file:hover:not([data-expanded="true"]) {
+    transform: translate(-50%, -3px) scale(1.015);
+  }
+
+  .glass-folder-stage[data-open="true"] .glass-folder-file[data-expanded="true"] {
+    top: 6.7rem;
+    left: 50%;
+    width: min(22rem, calc(100vw - 2rem));
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    gap: 0.45rem;
+    padding: 0.65rem;
+    flex-direction: column;
+    transform-origin: 50% 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .glass-folder-file-image {
+    width: 6rem;
+    height: 2.4rem;
+    border-radius: 0.45rem;
+  }
+
+  .glass-folder-file[data-expanded="true"] .glass-folder-file-image {
+    width: 100%;
+    height: 9.5rem;
+    flex: 0 0 auto;
+  }
+
+  .glass-folder-file-title {
+    font-size: 0.76rem;
+  }
+
+  .glass-folder-file-label {
+    font-size: 0.63rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-folder-layer,
+  .glass-folder-face,
+  .glass-folder-file {
+    transition-duration: 180ms;
+    transition-delay: 0ms;
+  }
+}
